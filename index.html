@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dead Blok Club</title>
+  <meta name="description" content="Dead Blok Club — pixel zombie PFPs. Just rot." />
+
+  <!-- OPTIONAL: drop your Horror Pixal Scratch font at /assets/fonts/horror-pixal.ttf -->
+  <style>
+    @font-face{
+      font-family: "HorrorPixal";
+      src: url("assets/fonts/DoubleHomicide.ttf") format("truetype");
+      font-display: swap;
+    }
+    :root{
+      --bg:#050312;
+      --ink:#e41e8f;
+      --ink-dim:#b3156d;
+      --cyan:#11f0ff;
+      --lime:#b7ff3c;
+      --card:#0b0720d9;
+      --line:#2c1a45;
+      --white:#e9e9ef;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--white); background:radial-gradient(1200px 600px at 20% 10%, #0a0030 0%, #050312 50%, #03020b 100%);
+      font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      overflow-x:hidden;
+    }
+    /* neon wave backdrop */
+    body::before, body::after{
+      content:""; position:fixed; inset:-10%;
+      background:
+        radial-gradient(1000px 300px at 10% 20%, rgba(255,0,200,.10), transparent 70%),
+        radial-gradient(900px 280px at 80% 15%, rgba(0,210,255,.12), transparent 70%),
+        repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,255,255,.03) 38px 40px),
+        linear-gradient(15deg, rgba(255,0,150,.10), transparent 30%),
+        linear-gradient(-12deg, rgba(0,150,255,.10), transparent 35%);
+      filter: blur(2px) saturate(120%);
+      pointer-events:none; z-index:-2;
+    }
+    body::after{
+      mix-blend-mode:screen; opacity:.14;
+      background:
+        radial-gradient(500px 140px at 25% 70%, rgba(255,0,200,.15), transparent 70%),
+        radial-gradient(600px 140px at 80% 80%, rgba(0,180,255,.12), transparent 70%);
+    }
+
+    a{color:var(--cyan); text-decoration:none}
+    .wrap{max-width:1200px; margin:0 auto; padding:0 24px}
+
+    header{
+      position:sticky; top:0; z-index:9;
+      background:linear-gradient(to bottom, rgba(5,3,18,.85), rgba(5,3,18,.45) 60%, transparent);
+      backdrop-filter:saturate(140%) blur(6px);
+      border-bottom:1px solid #1a112b;
+    }
+    .nav{
+      display:flex; align-items:center; gap:18px; padding:12px 0;
+    }
+    .logo{
+      display:flex; align-items:center; gap:14px;
+      filter: drop-shadow(0 6px 18px rgba(228,30,143,.25));
+    }
+    .logo img{height:48px}
+    .logo-title{
+      font-family:"HorrorPixal", system-ui; letter-spacing:.5px; font-size:20px; color:var(--ink);
+      text-shadow:0 0 18px rgba(228,30,143,.25);
+    }
+    .cta{
+      margin-left:auto;
+      background:linear-gradient(90deg, var(--ink), var(--ink-dim));
+      color:#0b0618; border:0; padding:12px 16px; border-radius:10px; font-weight:800; cursor:pointer;
+      box-shadow: 0 10px 30px rgba(228,30,143,.25), inset 0 -2px 0 rgba(0,0,0,.35);
+      transition:transform .12s ease, filter .12s ease;
+    }
+    .cta:hover{ transform:translateY(-1px); filter:brightness(1.1) }
+    .cta:active{ transform:translateY(0) }
+
+    /* hero */
+    .hero{ padding:80px 0 40px; text-align:center; }
+    .hero h1{
+      margin:0 0 10px;
+      font-family:"HorrorPixal", system-ui;
+      font-size:clamp(36px, 8vw, 88px);
+      letter-spacing:1px; color:var(--ink);
+      text-shadow:0 0 24px rgba(228,30,143,.35), 0 0 2px rgba(228,30,143,.6);
+    }
+    .glitch{
+      position:relative; display:inline-block;
+    }
+    .glitch::before,.glitch::after{
+      content:attr(data-text); position:absolute; inset:0; pointer-events:none;
+      clip-path:inset(0 0 0 0); opacity:.75;
+    }
+    .glitch::before{ transform:translate(2px,-1px); color:#19f; mix-blend-mode:screen; }
+    .glitch::after { transform:translate(-2px,1px); color:#f0f; mix-blend-mode:screen; }
+    .tagline{ opacity:.9; max-width:780px; margin:8px auto 24px; }
+    .countdown{
+      display:inline-flex; gap:14px; margin:12px 0 30px; padding:10px 14px;
+      border:1px dashed var(--line); background:rgba(8,6,24,.55); border-radius:12px;
+      backdrop-filter: blur(4px) saturate(130%);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .pill{ background:#120a26; border:1px solid #332152; padding:10px 12px; border-radius:10px; min-width:88px; }
+    .pill .n{ display:block; font-size:22px; font-weight:800; color:var(--lime) }
+    .pill .l{ display:block; font-size:11px; opacity:.8; letter-spacing:.6px; text-transform:uppercase }
+    .hero .cta{ font-size:14px }
+
+    /* sections */
+    section{ padding:80px 0; position:relative; }
+    h2{
+      font-family:"HorrorPixal", system-ui; color:var(--ink);
+      font-size:clamp(22px, 4vw, 40px); margin:0 0 16px;
+      text-shadow:0 0 16px rgba(228,30,143,.28);
+    }
+    .grid{ display:grid; gap:16px; }
+    .grid.cols-3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .grid.cols-4{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .grid.cols-5{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+    @media (max-width:980px){ .grid.cols-5{grid-template-columns:repeat(3,1fr)} }
+    @media (max-width:720px){ .grid.cols-4{grid-template-columns:repeat(2,1fr)} .grid.cols-5{grid-template-columns:repeat(2,1fr)} }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line); border-radius:14px; overflow:hidden; position:relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      transform-style:preserve-3d; transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover{ box-shadow:0 20px 50px rgba(228,30,143,.12), 0 10px 28px rgba(0,0,0,.5) }
+    .card .frame{
+      aspect-ratio:1/1; background:linear-gradient(135deg, #0c0722 0%, #0f0a29 100%);
+      display:grid; place-items:center; position:relative;
+    }
+    .card .frame::after{
+      content:""; position:absolute; inset:0; border:2px solid rgba(228,30,143,.28);
+      border-radius:12px; mix-blend-mode:screen; pointer-events:none;
+    }
+    .card img{width:100%; height:100%; object-fit:cover}
+    .card .cap{padding:12px 12px 14px; font-size:13px; opacity:.9}
+    .placeholder{
+      display:grid; place-items:center; color:#8a7aa6; font-weight:700; letter-spacing:.4px;
+      border:2px dashed #3a285a; width:100%; height:100%; text-align:center; padding:16px;
+      background:
+        radial-gradient(200px 60px at 50% 20%, rgba(228,30,143,.1), transparent 60%),
+        radial-gradient(220px 80px at 70% 80%, rgba(0,220,255,.1), transparent 60%);
+    }
+
+    /* heads strip */
+    .heads{
+      display:grid; grid-template-columns:repeat(5,1fr); gap:12px;
+    }
+    .head{
+      background:linear-gradient(180deg,#120b2a,#0a061c); border:1px solid var(--line);
+      border-radius:12px; padding:10px; display:grid; place-items:center;
+    }
+    .head img{ width:100%; aspect-ratio:1/1; object-fit:contain; image-rendering:pixelated; }
+
+    /* lightbox */
+    .lightbox{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+      background:rgba(5,3,18,.85); backdrop-filter: blur(4px); z-index:20;
+    }
+    .lightbox.open{ display:flex }
+    .lightbox img{ max-width:88vw; max-height:88vh; border-radius:12px; border:1px solid var(--line) }
+
+    /* footer */
+    footer{ padding:38px 0 60px; border-top:1px solid #1a112b; text-align:center; opacity:.9 }
+    .small{font-size:12px; opacity:.8}
+
+    /* reveal on scroll */
+    .reveal{ opacity:0; transform:translateY(16px); transition: all .5s ease }
+    .reveal.show{ opacity:1; transform:none }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <!-- TOP TEXT LOGO -->
+      <!-- Replace with your exported magenta text image -->
+      <img src="assets/deadblokclub-text.png" alt="Dead Blok Club" />
+      <div class="logo-title">Dead Blok Club</div>
+    </div>
+    <a class="cta" href="#mint">Mint — Halloween • 8PM&nbsp;UTC</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap" id="mint">
+    <h1 class="glitch" data-text="DEAD BLOK CLUB">DEAD BLOK CLUB</h1>
+    <p class="tagline">Pixel zombie PFPs. <strong>Just rot.</strong> A seedy neon grindhouse of 8-bit bones and bad ideas.</p>
+
+    <!-- LIVE COUNTDOWN TO NEXT OCT 31, 20:00 UTC -->
+    <div class="countdown" aria-label="Countdown to mint">
+      <div class="pill"><span class="n" id="d">--</span><span class="l">Days</span></div>
+      <div class="pill"><span class="n" id="h">--</span><span class="l">Hours</span></div>
+      <div class="pill"><span class="n" id="m">--</span><span class="l">Minutes</span></div>
+      <div class="pill"><span class="n" id="s">--</span><span class="l">Seconds</span></div>
+    </div>
+    <div style="margin-bottom:24px;opacity:.85">Mint drops <strong>31st October • 8PM UTC</strong></div>
+    <a class="cta" href="#collection">View Collection Previews</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="wrap reveal">
+    <h2>What is Dead Blok Club?</h2>
+    <div class="grid cols-3">
+      <div class="card"><div class="cap">
+        <strong>6666</strong> degenerate, pixel-drawn zombie PFPs—hand-assembled with custom palettes, crunchy dithers and grimy neon undertones.
+      </div></div>
+      <div class="card"><div class="cap">
+        A vibe, not a promise: collect ’em, flex ’em, <em>rot</em> together. Expect limited promos, weird collabs, seasonal drops and on-chain tricks.
+      </div></div>
+      <div class="card"><div class="cap">
+        Artwork first. Mechanics second. If something’s fun, we do it. If it isn’t, we devour it.
+      </div></div>
+    </div>
+  </section>
+
+  <!-- HEADS / AVATARS (use your provided head PNGs) -->
+  <section class="wrap reveal">
+    <h2>The Heads</h2>
+    <div class="heads">
+      <!-- Replace these src paths with your provided head images.
+           You can rename your files to match for convenience. -->
+      <div class="head"><img src="assets/heads/head-01.png" alt="DBC head 01"></div>
+      <div class="head"><img src="assets/heads/head-02.png" alt="DBC head 02"></div>
+      <div class="head"><img src="assets/heads/head-03.png" alt="DBC head 03"></div>
+      <div class="head"><img src="assets/heads/head-04.png" alt="DBC head 04"></div>
+      <div class="head"><img src="assets/heads/head-05.png" alt="DBC head 05"></div>
+      <div class="head"><img src="assets/heads/head-06.png" alt="DBC head 06"></div>
+      <div class="head"><img src="assets/heads/head-07.png" alt="DBC head 07"></div>
+      <div class="head"><img src="assets/heads/head-08.png" alt="DBC head 08"></div>
+      <div class="head"><img src="assets/heads/head-09.png" alt="DBC head 09"></div>
+      <div class="head"><img src="assets/heads/head-10.png" alt="DBC head 10"></div>
+    </div>
+  </section>
+
+  <!-- COLLECTION PLACEHOLDERS (1024×1024 each) -->
+  <section class="wrap reveal" id="collection">
+    <h2>Collection Previews</h2>
+    <div class="grid cols-4">
+      <!-- Drop your final 1024×1024 PNGs into /assets/nfts/ as nft-01.png, nft-02.png, ... -->
+      <!-- Clicking any card opens a built-in lightbox. -->
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/nfts/nft-01.png" alt="NFT 01" onerror="this.replaceWith(placeholder('NFT 01'))"></div>
+        <figcaption class="cap">#01 • preview</figcaption>
+      </figure>
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/nfts/nft-02.png" alt="NFT 02" onerror="this.replaceWith(placeholder('NFT 02'))"></div>
+        <figcaption class="cap">#02 • preview</figcaption>
+      </figure>
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/nfts/nft-03.png" alt="NFT 03" onerror="this.replaceWith(placeholder('NFT 03'))"></div>
+        <figcaption class="cap">#03 • preview</figcaption>
+      </figure>
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/nfts/nft-04.png" alt="NFT 04" onerror="this.replaceWith(placeholder('NFT 04'))"></div>
+        <figcaption class="cap">#04 • preview</figcaption>
+      </figure>
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/nfts/nft-05.png" alt="NFT 05" onerror="this.replaceWith(placeholder('NFT 05'))"></div>
+        <figcaption class="cap">#05 • preview</figcaption>
+      </figure>
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/nfts/nft-06.png" alt="NFT 06" onerror="this.replaceWith(placeholder('NFT 06'))"></div>
+        <figcaption class="cap">#06 • preview</figcaption>
+      </figure>
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/nfts/nft-07.png" alt="NFT 07" onerror="this.replaceWith(placeholder('NFT 07'))"></div>
+        <figcaption class="cap">#07 • preview</figcaption>
+      </figure>
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/nfts/nft-08.png" alt="NFT 08" onerror="this.replaceWith(placeholder('NFT 08'))"></div>
+        <figcaption class="cap">#08 • preview</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LOOSE PLAN (edit as you like) -->
+  <section class="wrap reveal">
+    <h2>DeadMap</h2>
+    <div class="grid cols-4">
+      <div class="card"><div class="cap">
+        <strong>Phase 1 — Mint Night</strong><br>
+        Public mint on Halloween at 8PM UTC. Reveal after the first wave. Promo airdrops + trait teasers.
+      </div></div>
+      <div class="card"><div class="cap">
+        <strong>Phase 2 — Deadlines & Collabs</strong><br>
+        Limited collab pieces with frens. Small ERC-1155 promos. Weird posters and episodic lore posts.
+      </div></div>
+      <div class="card"><div class="cap">
+        <strong>Phase 3 — Mutations</strong><br>
+        Burn-to-mint experiments, trait rerolls, seasonal “Necro” overlays. Community voting for next runs.
+      </div></div>
+      <div class="card"><div class="cap">
+        <strong>Phase 4 — Rot IRL</strong><br>
+        Merch capsules, prints, stickers. Holder raffles + meetups when it’s funny, not forced.
+      </div></div>
+    </div>
+  </section>
+
+  <!-- DEADCRED -->
+  <section class="wrap reveal" id="dcred">
+    <h2>DEADCRED <span style="font-size:.65em; opacity:.8;">($DCRED)</span></h2>
+    <div class="grid cols-3">
+      <div class="card"><div class="cap">
+        <strong>What:</strong> a fun utility token/points system for Dead Blok Club. No promises, no securities. Earned by holding,
+        participating in on-chain quests, and showing up. Spend in-ecosystem only.
+      </div></div>
+      <div class="card"><div class="cap">
+        <strong>Earn Ideas:</strong> hold & stake PFPs, complete snapshot quests, join collab mints, submit fan art, win on-chain mini-games.
+      </div></div>
+      <div class="card"><div class="cap">
+        <strong>Spend Ideas:</strong> raffles for 1/1s, posters & merch, allowlist spots, trait rerolls, burn-lab recipes, private channels, seasonal airdrops.
+      </div></div>
+    </div>
+    <p class="small" style="margin-top:10px; opacity:.75">
+      Disclaimer: $DCRED is a game/utility token for community use only. Not financial advice; not an investment; mechanics subject to change for fun and safety.
+    </p>
+  </section>
+
+  <!-- GALLERY (more placeholders you can swap later) -->
+  <section class="wrap reveal">
+    <h2>Promo Posters (swap anytime)</h2>
+    <div class="grid cols-3">
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/posters/poster-01.png" alt="Poster 01" onerror="this.replaceWith(placeholder('Poster 01'))"></div>
+        <figcaption class="cap">DBC: DROPPING HALLOWEEN</figcaption>
+      </figure>
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/posters/poster-02.png" alt="Poster 02" onerror="this.replaceWith(placeholder('Poster 02'))"></div>
+        <figcaption class="cap">DEAD BLOK CLUB: WE ROT!</figcaption>
+      </figure>
+      <figure class="card tilt">
+        <div class="frame"><img src="assets/posters/poster-03.png" alt="Poster 03" onerror="this.replaceWith(placeholder('Poster 03'))"></div>
+        <figcaption class="cap">DBC: BNKR PROMO</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+    <img src="" alt="preview" id="lb-img" />
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="margin-bottom:10px">© <span id="yr"></span> Dead Blok Club</div>
+    <div class="small">
+      <a href="#" title="Twitter">Twitter</a> •
+      <a href="#" title="Discord">Discord</a> •
+      <a href="#" title="OpenSea">OpenSea</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ----------- Helpers -----------
+  function placeholder(label){
+    const ph = document.createElement('div');
+    ph.className = 'placeholder';
+    ph.innerHTML = '<div><div style="font-weight:800;color:#e41e8f;margin-bottom:6px">'+label+'</div><div>Drop 1024×1024 PNG<br>at assets/nfts/… or posters/…</div></div>';
+    return ph;
+  }
+
+  // Tilt on hover
+  document.querySelectorAll('.tilt').forEach(el=>{
+    el.addEventListener('mousemove', e=>{
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - r.left)/r.width - .5;
+      const dy = (e.clientY - r.top)/r.height - .5;
+      el.style.transform = `rotateX(${ -dy*4 }deg) rotateY(${ dx*6 }deg)`;
+    });
+    el.addEventListener('mouseleave', ()=> el.style.transform = '');
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+  document.querySelectorAll('.card img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      if(img.tagName !== 'IMG') return;
+      lbImg.src = img.src; lb.classList.add('open');
+    });
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Year
+  document.getElementById('yr').textContent = new Date().getUTCFullYear();
+
+  // Countdown to Oct 31, 20:00 UTC (this year or next)
+  (function(){
+    const now = new Date();
+    const year = (now.getUTCMonth()>9 || (now.getUTCMonth()==9 && now.getUTCDate()>31)) ? now.getUTCFullYear()+1 : now.getUTCFullYear();
+    const target = new Date(Date.UTC(year, 9, 31, 20, 0, 0)); // Oct=9, 20:00 UTC
+    const el = {d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+    function tick(){
+      const t = target - new Date();
+      if(t<=0){ el.d.textContent=el.h.textContent=el.m.textContent=el.s.textContent="00"; return; }
+      const s = Math.floor(t/1000);
+      const d = Math.floor(s/86400);
+      const h = Math.floor((s%86400)/3600);
+      const m = Math.floor((s%3600)/60);
+      const ss = s%60;
+      el.d.textContent = String(d).padStart(2,'0');
+      el.h.textContent = String(h).padStart(2,'0');
+      el.m.textContent = String(m).padStart(2,'0');
+      el.s.textContent = String(ss).padStart(2,'0');
+      requestAnimationFrame(()=>setTimeout(tick, 250));
+    }
+    tick();
+  })();
+</script>
+</body>
+</html>
